@@ -10,7 +10,7 @@ services:
     name: querymind-api
     rootDir: server
     plan: free
-    region: singapore
+    region: oregon
     buildCommand: npm ci --omit=dev
     startCommand: node src/index.js
     healthCheckPath: /health
