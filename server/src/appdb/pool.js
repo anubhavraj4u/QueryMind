@@ -21,7 +21,19 @@ export function getAppPool() {
       );
     }
 
-    pool = new pg.Pool({ connectionString: url });
+    pool = new pg.Pool({
+      connectionString: url,
+      max: 5,                        // hosted free databases allow few connections
+      idleTimeoutMillis: 30000,      // drop idle connections after 30 s
+      connectionTimeoutMillis: 15000 // a sleeping Neon database needs a moment to wake up
+    });
+
+    // Hosted databases close idle connections (Neon even goes to sleep).
+    // An unhandled "error" event on the pool would crash the whole server, so
+    // log it and let the pool open a fresh connection on the next request.
+    pool.on("error", (error) => {
+      console.error("App database connection error:", error.message);
+    });
   }
 
   return pool;

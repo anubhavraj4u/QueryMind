@@ -11,6 +11,7 @@ import { DocumentBuilder } from "../indexing/documentBuilder.js";
 import { EmbeddingBuilder } from "../indexing/embeddingBuilder.js";
 import { IndexStore } from "../indexing/indexStore.js";
 import { HttpError } from "../utils/errors.js";
+import { maxIndexTables } from "../utils/settings.js";
 
 export class IndexingService {
   constructor() {
@@ -27,6 +28,17 @@ export class IndexingService {
 
     if (Object.keys(schema).length === 0) {
       throw new HttpError(422, "No tables were found in the public schema.");
+    }
+
+    // Stage 7: every table costs Gemini calls, so the public server sets a limit.
+    const limit = maxIndexTables();
+    const tableCount = Object.keys(schema).length;
+
+    if (limit > 0 && tableCount > limit) {
+      throw new HttpError(
+        422,
+        `This server indexes up to ${limit} tables; this database has ${tableCount}.`
+      );
     }
 
     // 2. Ask Gemini to describe every table.

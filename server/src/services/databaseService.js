@@ -46,6 +46,11 @@ export class DatabaseService {
     try {
       return await createConnection(request);
     } catch (error) {
+      // The private-address guard throws its own, more helpful message.
+      if (error instanceof HttpError) {
+        throw error;
+      }
+
       throw new HttpError(
         400,
         "Unable to connect to database. Check your connection details."

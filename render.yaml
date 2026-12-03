@@ -1,0 +1,54 @@
+# Render "Blueprint": describes the two services Render should create from this repo.
+# Render > New > Blueprint > pick this repository. See docs/DEPLOYMENT.md.
+#
+# The database is NOT here: it lives on Neon (free, does not expire).
+
+services:
+  # ---------- Express API ----------
+  - type: web
+    runtime: node
+    name: dbsynaptix-api
+    rootDir: server
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Safety settings for a public server (explained in server/.env.example)
+      - key: ALLOW_PRIVATE_HOSTS
+        value: "false"
+      - key: RATE_LIMITS
+        value: "on"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MAX_INDEX_TABLES
+        value: "40"
+      # Secrets: Render asks you for these when you create the Blueprint.
+      - key: APP_DATABASE_URL     # Neon connection string of the "dbsynaptix" database
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DEMO_DATABASE_URL    # Neon connection string of the "northwind" database
+        sync: false
+      - key: FRONTEND_URL         # the website's address, e.g. https://dbsynaptix-web.onrender.com
+        sync: false
+
+  # ---------- React website (static files) ----------
+  - type: web
+    runtime: static
+    name: dbsynaptix-web
+    rootDir: client
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    # Single-page app: every path must serve index.html (same job as nginx.conf in Docker).
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_URL         # the API's address, e.g. https://dbsynaptix-api.onrender.com
+        sync: false

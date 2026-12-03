@@ -7,23 +7,73 @@
 // they return a "promise". Putting `await` in front means "pause this
 // function here until the database answers". A function that uses `await`
 // must be declared `async`.
+import net from "node:net";
+import dns from "node:dns/promises";
 import pg from "pg";
+import { allowPrivateHosts, dbSslMode } from "../utils/settings.js";
+import { isPrivateAddress, resolvePublicHost } from "../utils/hostGuard.js";
 
 const { Client } = pg;
 
 // Python:  psycopg.connect(host=..., port=..., dbname=..., user=..., password=...)
+//
+// Stage 7 adds two things here, because this is the ONE place every connection
+// to a user's database is made:
+//   1. On the public server, refuse private/internal addresses (hostGuard.js).
+//   2. Use SSL when the database is on the public internet (hosted databases
+//      such as Neon or Render require it).
 export async function createConnection(request) {
+  let host = request.host;
+  let useSsl;
+
+  if (!allowPrivateHosts()) {
+    // Public server: resolve once, check it, and connect to that exact IP address.
+    host = await resolvePublicHost(request.host);
+    useSsl = true; // anything that got past the guard is on the public internet
+  } else {
+    // Your laptop: private hosts are fine (no SSL needed for them);
+    // a database on the public internet gets SSL.
+    const ip = net.isIP(host) ? host : await safeLookup(host);
+    useSsl = ip !== null && !isPrivateAddress(ip);
+  }
+
   const client = new Client({
-    host: request.host,
+    host,
     port: request.port,
     database: request.database,
     user: request.username,
     password: request.password,
     connectionTimeoutMillis: 10000, // give up after 10 seconds
+    ssl: sslOptions(useSsl, dbSslMode(), request.host),
   });
+
+  // Without this, an error on an idle connection would crash the whole server.
+  client.on("error", () => {});
 
   await client.connect();
   return client;
+}
+
+// The "ssl" setting for pg. false = plain connection.
+export function sslOptions(useSsl, mode, hostname) {
+  if (!useSsl || mode === "disable") {
+    return false;
+  }
+
+  return {
+    rejectUnauthorized: mode === "require",
+    // We may connect to an IP address, but the certificate is issued for the
+    // host NAME, so tell TLS which name to check (not valid for raw IPs).
+    ...(net.isIP(hostname) ? {} : { servername: hostname }),
+  };
+}
+
+async function safeLookup(host) {
+  try {
+    return (await dns.lookup(host)).address;
+  } catch {
+    return null;
+  }
 }
 
 // Python: get_tables(connection)   (it was never used, but it is kept for parity)

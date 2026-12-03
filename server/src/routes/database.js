@@ -13,8 +13,16 @@ import { DatabaseService } from "../services/databaseService.js";
 import { IndexingService } from "../services/indexingService.js";
 import { apiResponse } from "../utils/apiResponse.js";
 import { validateConnectionRequest } from "../utils/validate.js";
+import { demoDatabase } from "../utils/settings.js";
 
 export const databaseRouter = Router();
+
+// GET /database/demo: tells the website whether to show the "Try the demo" button.
+databaseRouter.get("/demo", (req, res) => {
+  const demo = demoDatabase();
+
+  res.json({ available: demo !== null, name: demo ? demo.database : null });
+});
 
 databaseRouter.post("/connect", async (req, res) => {
   const request = validateConnectionRequest(req.body);

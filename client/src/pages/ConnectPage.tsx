@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { API_URL } from "../api";
 
 export default function ConnectPage() {
@@ -16,6 +16,22 @@ export default function ConnectPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [indexing, setIndexing] = useState(false);
+
+  // Does this server offer a built-in demo database? (null = no / not known yet)
+  const [demo, setDemo] = useState<{ name: string } | null>(null);
+
+  useEffect(() => {
+    fetch(`${API_URL}/database/demo`)
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.available) {
+          setDemo({ name: data.name });
+        }
+      })
+      .catch(() => {
+        // No API or no demo: just don't show the button.
+      });
+  }, []);
 
   function updateField(field: keyof typeof form, value: string) {
     setForm((current) => ({
@@ -69,27 +85,18 @@ export default function ConnectPage() {
     }
   }
 
-  async function handleIndexDatabase() {
+  // Used by both the form ("Index Database") and the demo button.
+  // `connection` is what gets sent to the API as the database login.
+  async function indexAndOpen(connection: Record<string, unknown>) {
     setIndexing(true);
     setError("");
 
     try {
-      const response = await fetch(
-        `${API_URL}/database/index`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            host: form.host,
-            port: Number(form.port),
-            database: form.database,
-            username: form.username,
-            password: form.password,
-          }),
-        },
-      );
+      const response = await fetch(`${API_URL}/database/index`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(connection),
+      });
 
       const data = await response.json();
 
@@ -99,22 +106,11 @@ export default function ConnectPage() {
         );
       }
 
-      const schemaResponse = await fetch(
-        `${API_URL}/database/schema`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            host: form.host,
-            port: Number(form.port),
-            database: form.database,
-            username: form.username,
-            password: form.password,
-          }),
-        },
-      );
+      const schemaResponse = await fetch(`${API_URL}/database/schema`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(connection),
+      });
 
       const schemaData = await schemaResponse.json();
 
@@ -133,13 +129,7 @@ export default function ConnectPage() {
 
       sessionStorage.setItem(
         "dbsynaptix_connection",
-        JSON.stringify({
-          host: form.host,
-          port: Number(form.port),
-          database: form.database,
-          username: form.username,
-          password: form.password,
-        }),
+        JSON.stringify(connection),
       );
 
       navigate("/workspace");
@@ -150,6 +140,29 @@ export default function ConnectPage() {
     } finally {
       setIndexing(false);
     }
+  }
+
+  function handleIndexDatabase() {
+    return indexAndOpen({
+      host: form.host,
+      port: Number(form.port),
+      database: form.database,
+      username: form.username,
+      password: form.password,
+    });
+  }
+
+  // The demo login lives on the server. The browser only sends { demo: true }
+  // (plus placeholder fields the workspace page expects to see).
+  function handleDemo() {
+    return indexAndOpen({
+      host: "demo",
+      port: 5432,
+      database: demo?.name ?? "demo",
+      username: "demo",
+      password: "",
+      demo: true,
+    });
   }
 
   const inputClass =
@@ -206,6 +219,24 @@ export default function ConnectPage() {
               Enter the connection details for your database.
             </p>
           </div>
+
+          {demo && (
+            <div className="mt-8 rounded-xl border border-primary/30 bg-primary/5 p-4">
+              <p className="text-sm font-medium">No database handy?</p>
+              <p className="mt-1 text-xs text-foreground-secondary">
+                Try DBSynaptix on a sample retail database (Northwind). The
+                first time it is indexed, which can take a minute.
+              </p>
+              <button
+                type="button"
+                onClick={handleDemo}
+                disabled={indexing}
+                className="mt-3 w-full rounded-xl border border-primary/40 bg-primary/10 px-5 py-3 text-sm font-medium text-primary transition hover:bg-primary/15 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {indexing ? "Preparing demo..." : "Try the demo database"}
+              </button>
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-5">
             <div className="grid gap-5 sm:grid-cols-[1fr_140px]">

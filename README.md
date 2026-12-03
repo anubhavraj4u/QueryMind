@@ -11,8 +11,8 @@ Migration is done in stages. Each stage ports part of the Python backend.
 | 4 | Evaluation and benchmark scripts | done |
 | 5 | React (Vite) frontend in `client/` | done |
 | 6 | Docker Compose and GitHub Actions | done |
-| 7 | Deployment | next |
-| 8 | Final README with architecture diagram and live link | |
+| 7 | Deployment: Render + Neon, demo database, safety limits | done |
+| 8 | Final README with architecture diagram and live link | next |
 
 ## Run the whole app locally
 
@@ -48,6 +48,12 @@ docker compose up --build
 - API health check: http://localhost:8000/health
 - The semantic index is stored in the `db` container's volume, so it survives `docker compose down` (use `docker compose down -v` to wipe it).
 - To ask questions about a database running on your own computer, enter `host.docker.internal` as the host on the Connect page (not `localhost`, which would mean the container itself).
+
+## Deploy it
+
+Free setup on Render (API and website) and Neon (PostgreSQL). Step by step: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+Settings that make the public server safe (all off by default on your laptop): `ALLOW_PRIVATE_HOSTS=false` refuses private/internal database addresses, `RATE_LIMITS=on` limits each visitor, `MAX_INDEX_TABLES` caps indexing cost. They are described in `server/.env.example`.
 
 ## Continuous integration
 
