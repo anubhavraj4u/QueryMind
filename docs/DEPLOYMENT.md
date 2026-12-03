@@ -64,6 +64,13 @@ Things to know before you start:
    addresses in the dashboard, and correct both values (**Environment** tab of each service),
    then redeploy. No trailing slash on either value.
 4. Wait for both deploys to finish (a few minutes).
+5. Check the API service's **Environment** tab. If `APP_DATABASE_URL`, `DEMO_DATABASE_URL`,
+   `GEMINI_API_KEY` and `FRONTEND_URL` are missing (Render only asks for secrets when a Blueprint is
+   first created, not on a later sync), add them there and save.
+
+**Region.** `render.yaml` puts the API in `oregon` on purpose. Gemini refuses requests from some
+regions (for example Singapore) with "User location is not supported for the API use". The Neon
+databases can stay wherever you like; only the API needs a supported region.
 
 ## Step 5: Check it
 
@@ -85,6 +92,8 @@ From now on, every push to `main` redeploys automatically.
 | "Unable to connect to database" for a hosted database | Wrong details, or the database does not use SSL. For self-signed certificates set `DB_SSL=no-verify` on the API. |
 | "Too many questions" (429) | The rate limit. Wait a minute. |
 | Index fails with a Gemini error | Wrong or missing `GEMINI_API_KEY`, or the free quota for the day is used up. |
+| Log says "User location is not supported" | The API runs in a region Gemini does not serve. Use `region: oregon` in `render.yaml` (a service's region cannot be changed, so delete and recreate it). |
+| Log says 503 "high demand" | Google is briefly overloaded. The server retries a few times by itself; if it still fails, click the button again a minute later. |
 
 ## Updating
 
