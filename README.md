@@ -10,8 +10,8 @@ Migration is done in stages. Each stage ports part of the Python backend.
 | 3 | Retrieval, context builder, prompt builder, SQL validator, executor, repair, `/query` | done |
 | 4 | Evaluation and benchmark scripts | done |
 | 5 | React (Vite) frontend in `client/` | done |
-| 6 | Docker Compose and GitHub Actions | next |
-| 7 | Deployment | |
+| 6 | Docker Compose and GitHub Actions | done |
+| 7 | Deployment | next |
 | 8 | Final README with architecture diagram and live link | |
 
 ## Run the whole app locally
@@ -33,6 +33,25 @@ npm run dev
 ```
 
 Open http://localhost:5173, click Connect Database, enter the details of the PostgreSQL database you want to ask questions about.
+
+## Run everything with Docker
+
+Needs Docker Desktop (or Docker Engine with the compose plugin).
+
+```
+cp .env.example .env      # Windows PowerShell: copy .env.example .env
+# edit .env: choose POSTGRES_PASSWORD and paste your GEMINI_API_KEY
+docker compose up --build
+```
+
+- React site: http://localhost:5173
+- API health check: http://localhost:8000/health
+- The semantic index is stored in the `db` container's volume, so it survives `docker compose down` (use `docker compose down -v` to wipe it).
+- To ask questions about a database running on your own computer, enter `host.docker.internal` as the host on the Connect page (not `localhost`, which would mean the container itself).
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push to `main` and on pull requests: server tests against a real PostgreSQL, client type-check and build, then a build of both Docker images.
 
 ## Run Stage 1
 

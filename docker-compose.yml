@@ -1,0 +1,51 @@
+# Runs the whole app with one command:   docker compose up --build
+#   React site  -> http://localhost:5173
+#   Express API -> http://localhost:8000/health
+#   Postgres    -> the app's own database (stores the semantic index), port 5432 inside Docker only
+#
+# Copy .env.example to .env first and fill in the two values.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: dbsynaptix
+    volumes:
+      - dbdata:/var/lib/postgresql/data   # keeps the index when containers are removed
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d dbsynaptix"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  server:
+    build: ./server
+    environment:
+      PORT: 8000
+      FRONTEND_URL: http://localhost:5173
+      # "db" is the service name above. Compose makes it a hostname.
+      APP_DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/dbsynaptix
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY in .env}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    # Lets you connect the app to a database running on YOUR computer:
+    # on the Connect page use host  host.docker.internal  instead of localhost.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "5173:80"
+    depends_on:
+      - server
+
+volumes:
+  dbdata:
