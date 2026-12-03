@@ -1,4 +1,4 @@
-# DBSynaptix server (Express + Node)
+# QueryMind server (Express + Node)
 
 ## Setup
 
@@ -7,9 +7,9 @@ You need Node.js 20 or newer and a PostgreSQL server.
 1. Create an empty database for the app's own data (the semantic index):
 
    ```
-   createdb dbsynaptix
+   createdb querymind
    ```
-   (or create a database called `dbsynaptix` in pgAdmin)
+   (or create a database called `querymind` in pgAdmin)
 
 2. Install and configure:
 

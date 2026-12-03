@@ -10,11 +10,11 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      POSTGRES_DB: dbsynaptix
+      POSTGRES_DB: querymind
     volumes:
       - dbdata:/var/lib/postgresql/data   # keeps the index when containers are removed
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d dbsynaptix"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d querymind"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -25,7 +25,7 @@ services:
       PORT: 8000
       FRONTEND_URL: http://localhost:5173
       # "db" is the service name above. Compose makes it a hostname.
-      APP_DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/dbsynaptix
+      APP_DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/querymind
       GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY in .env}
     ports:
       - "8000:8000"

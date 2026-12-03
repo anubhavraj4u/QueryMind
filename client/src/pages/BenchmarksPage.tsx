@@ -76,15 +76,15 @@ export default function BenchmarksPage() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link to="/" className="flex items-center gap-3">
             <img
-              src="/dbsynaptix-icon.png"
+              src="/querymind-icon.png"
               alt=""
-              width={98}
-              height={98}
-              className="h-24 w-24 object-contain"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-lg object-contain"
             />
 
             <span className="text-lg font-semibold tracking-tight">
-              DBSynaptix
+              QueryMind
             </span>
           </Link>
 
@@ -119,8 +119,9 @@ export default function BenchmarksPage() {
           </h1>
 
           <p className="mt-5 text-lg leading-8 text-foreground-muted">
-            Measuring how effectively DBSynaptix retrieves relevant schema and
-            constructs database context before SQL generation.
+            Measuring how effectively QueryMind retrieves relevant schema and
+            constructs database context before SQL generation. Figures were
+            measured on the original Python implementation of this pipeline.
           </p>
         </div>
 
@@ -251,7 +252,7 @@ export default function BenchmarksPage() {
             <p className="mt-4 leading-7 text-foreground-muted">
               Twenty natural-language questions are evaluated against the
               Northwind schema. Each question defines the tables required to
-              answer it. DBSynaptix performs hybrid retrieval and
+              answer it. QueryMind performs hybrid retrieval and
               relationship-aware context expansion, then the retrieved and final
               context tables are compared with those expected tables.
             </p>

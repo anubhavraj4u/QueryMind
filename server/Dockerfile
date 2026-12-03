@@ -1,4 +1,4 @@
-# Recipe for the API image. Build:  docker build -t dbsynaptix-server ./server
+# Recipe for the API image. Build:  docker build -t querymind-server ./server
 FROM node:22-alpine
 
 WORKDIR /app

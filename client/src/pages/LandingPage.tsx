@@ -8,14 +8,14 @@ export default function LandingPage() {
         <div className="mx-auto flex h-18 max-w-[1600px] items-center justify-between px-8">
           <Link to="/" className="flex items-center gap-3">
             <img
-              src="/dbsynaptix-icon.png"
+              src="/querymind-icon.png"
               alt=""
-              width={98}
-              height={98}
-              className="h-24 w-24 object-contain"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-lg object-contain"
             />
             <span className="text-lg font-semibold tracking-tight">
-              DBSynaptix
+              QueryMind
             </span>
           </Link>
 
@@ -65,7 +65,7 @@ export default function LandingPage() {
           </h1>
 
           <p className="mt-7 max-w-xl text-lg leading-8 text-foreground-secondary">
-            DBSynaptix understands your schema, retrieves the relevant database
+            QueryMind understands your schema, retrieves the relevant database
             context, generates validated SQL, and executes it against
             PostgreSQL.
           </p>
@@ -180,7 +180,7 @@ LIMIT 5;`}</code>
             </h2>
 
             <p className="mt-6 text-lg leading-8 text-foreground-secondary">
-              DBSynaptix does not send an entire database schema to an LLM. It
+              QueryMind does not send an entire database schema to an LLM. It
               builds a persistent semantic index, retrieves relevant schema,
               expands database relationships, and generates SQL from focused
               context.
@@ -426,7 +426,7 @@ LIMIT 5;`}</code>
                       </h4>
 
                       <p className="mt-2 text-sm leading-6 text-foreground-muted">
-                        If PostgreSQL rejects the generated SQL, DBSynaptix
+                        If PostgreSQL rejects the generated SQL, QueryMind
                         sends the database error, failed query, original
                         question, and schema context back through the repair
                         pipeline before one controlled retry.
@@ -472,7 +472,7 @@ LIMIT 5;`}</code>
               </h2>
 
               <p className="mt-5 max-w-xl leading-7 text-foreground-secondary">
-                A 20-query Northwind benchmark measures whether DBSynaptix
+                A 20-query Northwind benchmark measures whether QueryMind
                 retrieves and supplies the schema required to answer questions
                 across single-table, aggregation, multi-table, and relationship
                 queries.
@@ -598,7 +598,7 @@ LIMIT 5;`}</code>
             </h2>
 
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-foreground-secondary">
-              Connect a database, let DBSynaptix build its semantic index, and
+              Connect a database, let QueryMind build its semantic index, and
               query your data using natural language.
             </p>
 
@@ -622,33 +622,36 @@ LIMIT 5;`}</code>
           <footer className="mt-16 flex flex-col gap-4 border-t border-border pt-8 text-sm text-foreground-muted sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div>
-                <span className="font-medium text-foreground">DBSynaptix</span>
+                <span className="font-medium text-foreground">QueryMind</span>
                 <span className="ml-3">Giving Data a Brain.</span>
               </div>
 
               <div className="mt-2 flex items-center gap-3">
-                <span>Built by Yashasvi Tekriwal</span>
+                <span>ERN edition by Amandeep Pandey</span>
 
                 <span className="text-border">•</span>
 
                 <a
-                  href="https://github.com/Yashasvi-14"
+                  href="https://github.com/anubhavraj4u/querymind"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition hover:text-foreground"
                 >
                   GitHub
                 </a>
-                <span className="text-border">•</span>
+              </div>
 
+              <div className="mt-2">
+                <span>Based on </span>
                 <a
-                  href="https://www.linkedin.com/in/yashasvi-tekriwal/"
+                  href="https://github.com/Yashasvi-14/DBSynaptix"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition hover:text-foreground"
                 >
-                  LinkedIn
+                  DBSynaptix
                 </a>
+                <span> by Yashasvi Tekriwal</span>
               </div>
             </div>
 

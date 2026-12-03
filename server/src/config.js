@@ -24,5 +24,5 @@ export const DB_PASSWORD = process.env.DB_PASSWORD;
 
 // The app's OWN Postgres database, where the semantic index is saved.
 // (This is separate from the database the user asks questions about.)
-// Example: postgres://postgres:yourpassword@localhost:5432/dbsynaptix
+// Example: postgres://postgres:yourpassword@localhost:5432/querymind
 export const APP_DATABASE_URL = process.env.APP_DATABASE_URL;

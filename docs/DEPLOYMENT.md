@@ -1,4 +1,4 @@
-# Deploying DBSynaptix
+# Deploying QueryMind
 
 Result: a public website, an API, and a database, all on free plans.
 
@@ -11,7 +11,7 @@ Result: a public website, an API, and a database, all on free plans.
 ```
 Browser --> Render static site (React)
    |
-   +------> Render web service (Express) --> Neon: "dbsynaptix" database (saved indexes)
+   +------> Render web service (Express) --> Neon: "querymind" database (saved indexes)
                          |                \-> Neon: "northwind" database (the demo)
                          +-----------------> Gemini API
 ```
@@ -29,7 +29,7 @@ Things to know before you start:
 ## Step 2: Two databases on Neon
 
 1. Sign up at https://neon.com and create a project (any name, pick the region closest to you).
-2. In the project, open **Databases** and create two databases: `dbsynaptix` and `northwind`.
+2. In the project, open **Databases** and create two databases: `querymind` and `northwind`.
 3. For each one, click **Connect**, choose that database, and copy the connection string. It looks like
    `postgres://user:password@ep-something.region.aws.neon.tech/northwind?sslmode=require`.
    If the string ends with `&channel_binding=require`, delete that part.
@@ -48,16 +48,16 @@ Things to know before you start:
 ## Step 4: Render
 
 1. Sign up at https://render.com with your GitHub account.
-2. **New > Blueprint**, pick your `dbsynaptix-ern` repository. Render reads `render.yaml` and shows two services.
+2. **New > Blueprint**, pick your `querymind` repository. Render reads `render.yaml` and shows two services.
 3. Render asks for the values marked secret:
 
    | Name | Value |
    |------|-------|
-   | `APP_DATABASE_URL` | Neon string of the **dbsynaptix** database |
+   | `APP_DATABASE_URL` | Neon string of the **querymind** database |
    | `DEMO_DATABASE_URL` | Neon string of the **northwind** database |
    | `GEMINI_API_KEY` | your key from Step 1 |
-   | `FRONTEND_URL` | `https://dbsynaptix-web.onrender.com` |
-   | `VITE_API_URL` | `https://dbsynaptix-api.onrender.com` |
+   | `FRONTEND_URL` | `https://querymind-web.onrender.com` |
+   | `VITE_API_URL` | `https://querymind-api.onrender.com` |
 
    The last two are the addresses Render gives the services: `https://<service name>.onrender.com`.
    If a name is already taken, Render adds letters to it. In that case, deploy once, look at the real

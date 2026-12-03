@@ -63,5 +63,5 @@ jobs:
     needs: [server, client]
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t dbsynaptix-server ./server
-      - run: docker build -t dbsynaptix-client ./client
+      - run: docker build -t querymind-server ./server
+      - run: docker build -t querymind-client ./client

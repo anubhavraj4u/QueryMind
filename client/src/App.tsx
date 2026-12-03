@@ -9,17 +9,17 @@ import BenchmarksPage from "./pages/BenchmarksPage";
 
 // Per-page titles (Next.js did this with the metadata template).
 const titles: Record<string, string> = {
-  "/": "DBSynaptix",
-  "/connect": "Connect | DBSynaptix",
-  "/workspace": "Workspace | DBSynaptix",
-  "/benchmarks": "Benchmarks | DBSynaptix",
+  "/": "QueryMind",
+  "/connect": "Connect | QueryMind",
+  "/workspace": "Workspace | QueryMind",
+  "/benchmarks": "Benchmarks | QueryMind",
 };
 
 // Jump to the top on page change, or to the #section if the link has one.
 function PageEffects() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    document.title = titles[pathname] ?? "DBSynaptix";
+    document.title = titles[pathname] ?? "QueryMind";
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView();
     } else {

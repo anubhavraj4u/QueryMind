@@ -59,7 +59,7 @@ function subscribe() {
 }
 
 function getConnectionSnapshot() {
-  return sessionStorage.getItem("dbsynaptix_connection");
+  return sessionStorage.getItem("querymind_connection");
 }
 
 function getServerConnectionSnapshot() {
@@ -67,7 +67,7 @@ function getServerConnectionSnapshot() {
 }
 
 function getSchemaSnapshot() {
-  return sessionStorage.getItem("dbsynaptix_schema");
+  return sessionStorage.getItem("querymind_schema");
 }
 
 function getServerSchemaSnapshot() {
@@ -270,15 +270,15 @@ export default function WorkspacePage() {
         <div className="mx-auto flex h-18 max-w-[1600px] items-center justify-between px-8">
           <Link to="/" className="flex items-center gap-3">
             <img
-              src="/dbsynaptix-icon.png"
+              src="/querymind-icon.png"
               alt=""
-              width={98}
-              height={98}
-              className="h-24 w-24 object-contain"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-lg object-contain"
             />
 
             <span className="text-lg font-semibold tracking-tight">
-              DBSynaptix
+              QueryMind
             </span>
           </Link>
 
@@ -407,7 +407,7 @@ export default function WorkspacePage() {
             </h1>
 
             <p className="mt-4 text-foreground-secondary">
-              Ask a question in natural language and DBSynaptix will retrieve
+              Ask a question in natural language and QueryMind will retrieve
               the relevant schema context, generate SQL, validate it, and
               execute it.
             </p>

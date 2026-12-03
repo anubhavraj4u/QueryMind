@@ -1,6 +1,6 @@
 # Northwind Benchmark Dataset
 
-This dataset is used to benchmark DBSynaptix.
+This dataset is used to benchmark QueryMind.
 
 Database: PostgreSQL Northwind
 

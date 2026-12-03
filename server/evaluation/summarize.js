@@ -22,7 +22,7 @@ async function main() {
 
   const overall = summary.overall;
 
-  console.log("DBSynaptix Retrieval Benchmark");
+  console.log("QueryMind Retrieval Benchmark");
   console.log("=".repeat(40));
   console.log(`Questions:         ${overall.questions}`);
   console.log(`Retrieval Recall:  ${percent(overall.retrieval_recall)}`);

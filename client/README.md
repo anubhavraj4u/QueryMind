@@ -1,4 +1,4 @@
-# DBSynaptix client (React + Vite)
+# QueryMind client (React + Vite)
 
 Port of the Next.js `frontend/` of the original project.
 

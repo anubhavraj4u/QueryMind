@@ -7,7 +7,7 @@ services:
   # ---------- Express API ----------
   - type: web
     runtime: node
-    name: dbsynaptix-api
+    name: querymind-api
     rootDir: server
     plan: free
     buildCommand: npm ci --omit=dev
@@ -26,19 +26,19 @@ services:
       - key: MAX_INDEX_TABLES
         value: "40"
       # Secrets: Render asks you for these when you create the Blueprint.
-      - key: APP_DATABASE_URL     # Neon connection string of the "dbsynaptix" database
+      - key: APP_DATABASE_URL     # Neon connection string of the "querymind" database
         sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: DEMO_DATABASE_URL    # Neon connection string of the "northwind" database
         sync: false
-      - key: FRONTEND_URL         # the website's address, e.g. https://dbsynaptix-web.onrender.com
+      - key: FRONTEND_URL         # the website's address, e.g. https://querymind-web.onrender.com
         sync: false
 
   # ---------- React website (static files) ----------
   - type: web
     runtime: static
-    name: dbsynaptix-web
+    name: querymind-web
     rootDir: client
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
@@ -50,5 +50,5 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: VITE_API_URL         # the API's address, e.g. https://dbsynaptix-api.onrender.com
+      - key: VITE_API_URL         # the API's address, e.g. https://querymind-api.onrender.com
         sync: false

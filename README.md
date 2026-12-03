@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="client/public/dbsynaptix-logo.png" alt="DBSynaptix" width="380" />
+  <img src="client/public/querymind-logo.png" alt="QueryMind" width="380" />
 </p>
 
 <p align="center"><strong>Giving Data a Brain.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/anubhavraj4u/dbsynaptix-ern/actions/workflows/ci.yml"><img src="https://github.com/anubhavraj4u/dbsynaptix-ern/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/anubhavraj4u/querymind/actions/workflows/ci.yml"><img src="https://github.com/anubhavraj4u/querymind/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
 </p>
 
 <p align="center">
@@ -17,13 +17,13 @@
 </p>
 
 <p align="center">
-  Ask a PostgreSQL database questions in plain English. DBSynaptix finds the relevant tables,
+  Ask a PostgreSQL database questions in plain English. QueryMind finds the relevant tables,
   has Gemini write a safe <code>SELECT</code>, runs it read-only, and shows the rows together with
   latency and token counts.
 </p>
 
 <p align="center">
-  <img src="docs/images/landing.png" alt="DBSynaptix landing page" width="880" />
+  <img src="docs/images/landing.png" alt="QueryMind landing page" width="880" />
 </p>
 
 ---
@@ -31,19 +31,19 @@
 ## What it does
 
 Sending a whole database schema to an LLM for every question is slow, costly and noisy.
-DBSynaptix does the expensive understanding **once** and keeps a persistent semantic index.
+QueryMind does the expensive understanding **once** and keeps a persistent semantic index.
 At question time it retrieves only the tables that matter, adds the tables they join to,
 and gives Gemini that small, focused context.
 
 1. **Index (once per database).** Read tables, columns, primary keys and foreign keys. Ask Gemini to describe every table. Turn each table into a text document, embed it, and save the index in PostgreSQL.
 2. **Ask (every question).** Retrieve the best tables with keyword and semantic scoring, expand through foreign keys, build a prompt, generate SQL, validate it, run it, and repair it once if PostgreSQL rejects it.
 
-This repository is the **ERN version** (**E**xpress, **R**eact, **N**ode, with **P**ostgreSQL) of the original
+QueryMind is the **ERN edition** (**E**xpress, **R**eact, **N**ode, with **P**ostgreSQL) of
 [DBSynaptix](https://github.com/Yashasvi-14/DBSynaptix), which was written with Python/FastAPI and Next.js.
 The pipeline and the API are the same. The backend, the frontend build and the storage of the index were rewritten.
 
 <p align="center">
-  <img src="docs/images/workspace.png" alt="DBSynaptix workspace with the Northwind schema" width="880" />
+  <img src="docs/images/workspace.png" alt="QueryMind workspace with the Northwind schema" width="880" />
 </p>
 
 ## Architecture
@@ -128,7 +128,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Create the empty app database first (`createdb dbsynaptix`). The `db_indexes` table is created automatically.
+Create the empty app database first (`createdb querymind`). The `db_indexes` table is created automatically.
 Open http://localhost:5173, choose **Connect database**, and enter the login of any PostgreSQL database.
 
 ### With Docker

@@ -123,12 +123,12 @@ export default function ConnectPage() {
       }
 
       sessionStorage.setItem(
-        "dbsynaptix_schema",
+        "querymind_schema",
         JSON.stringify(schemaData.data),
       );
 
       sessionStorage.setItem(
-        "dbsynaptix_connection",
+        "querymind_connection",
         JSON.stringify(connection),
       );
 
@@ -174,15 +174,15 @@ export default function ConnectPage() {
         <div className="mx-auto flex h-18 max-w-[1600px] items-center px-8">
           <Link to="/" className="flex items-center gap-3">
             <img
-              src="/dbsynaptix-icon.png"
+              src="/querymind-icon.png"
               alt=""
-              width={98}
-              height={98}
-              className="h-24 w-24 object-contain"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-lg object-contain"
             />
 
             <span className="text-lg font-semibold tracking-tight">
-              DBSynaptix
+              QueryMind
             </span>
           </Link>
         </div>
@@ -224,7 +224,7 @@ export default function ConnectPage() {
             <div className="mt-8 rounded-xl border border-primary/30 bg-primary/5 p-4">
               <p className="text-sm font-medium">No database handy?</p>
               <p className="mt-1 text-xs text-foreground-secondary">
-                Try DBSynaptix on a sample retail database (Northwind). The
+                Try QueryMind on a sample retail database (Northwind). The
                 first time it is indexed, which can take a minute.
               </p>
               <button

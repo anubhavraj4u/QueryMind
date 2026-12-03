@@ -1,5 +1,5 @@
 # Two stages: build the static site with Node, then serve it with nginx.
-# Build:  docker build -t dbsynaptix-client --build-arg VITE_API_URL=http://localhost:8000 ./client
+# Build:  docker build -t querymind-client --build-arg VITE_API_URL=http://localhost:8000 ./client
 
 # ---- Stage 1: build ----
 FROM node:22-alpine AS build
