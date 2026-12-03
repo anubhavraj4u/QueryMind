@@ -1,36 +1,70 @@
-# DBSynaptix
+# DBSynaptix, ERN version (Express + React + Node + PostgreSQL)
 
-Ask a question about your PostgreSQL database in plain English. DBSynaptix finds the relevant tables, asks Gemini to write a safe SELECT, runs it, and shows you the rows.
+Migration is done in stages. Each stage ports part of the Python backend.
 
-This repository is the **ERN version** of the project: **E**xpress, **R**eact, **N**ode, with **P**ostgreSQL as the database.
+| Stage | What gets built | Status |
+|-------|-----------------|--------|
+| 0 | Repository structure | done |
+| 1 | Express server, config, validation, Postgres connection, schema reading, `/health`, `/database/connect`, `/database/schema` | done |
+| 2 | Gemini provider, knowledge builder, documents, embeddings, index stored in Postgres, `/database/index` | done |
+| 3 | Retrieval, context builder, prompt builder, SQL validator, executor, repair, `/query` | done |
+| 4 | Evaluation and benchmark scripts | done |
+| 5 | React (Vite) frontend in `client/` | done |
+| 6 | Docker Compose and GitHub Actions | next |
+| 7 | Deployment | |
+| 8 | Final README with architecture diagram and live link | |
 
-## How it works
+## Run the whole app locally
 
-1. **Index (once per database).** Read the schema, ask Gemini to describe every table, turn each table into a text document, embed the documents, and save the index.
-2. **Ask (every question).** Retrieve the best tables (keywords + embeddings), add their foreign-key neighbours, build a prompt, let Gemini write SQL, validate it, run it, and repair it once if Postgres rejects it.
-
-## Repository layout
+Two terminals.
 
 ```
-server/   Express API (Node.js)
-client/   React app (Vite)
+# terminal 1: API on http://localhost:8000
+cd server
+npm install
+cp .env.example .env      # Windows PowerShell: copy .env.example .env  (then fill in GEMINI_API_KEY and APP_DATABASE_URL)
+npm run dev
+
+# terminal 2: React app on http://localhost:5173
+cd client
+npm install
+cp .env.example .env
+npm run dev
 ```
 
-## Build log
+Open http://localhost:5173, click Connect Database, enter the details of the PostgreSQL database you want to ask questions about.
 
-The project is built in stages. Each stage is one commit and one git tag.
+## Run Stage 1
 
-| Tag | What it adds |
-|-----|--------------|
-| `stage-0` | Repository structure |
-| `stage-1` | Express server, Postgres connection, schema reading |
-| `stage-2` | Gemini, knowledge builder, documents, embeddings, indexing endpoint |
-| `stage-3` | Retrieval, SQL validation, execution, repair, query endpoint |
-| `stage-4` | Tests and benchmark scripts |
-| `stage-5` | React frontend |
-| `stage-6` | Docker Compose and GitHub Actions |
-| `stage-7` | Deployment |
+```
+cd server
+npm install
+cp .env.example .env      # on Windows: copy .env.example .env
+npm run dev               # http://localhost:8000/health
+```
 
-## License
+## Run the tests
 
-MIT
+They need a PostgreSQL server and create two tiny temporary tables.
+
+```
+# macOS/Linux
+TEST_DB_PASSWORD=yourpassword npm test
+# Windows PowerShell
+$env:TEST_DB_PASSWORD="yourpassword"; npm test
+```
+Optional: TEST_DB_HOST, TEST_DB_PORT, TEST_DB_NAME, TEST_DB_USER.
+
+## Python to Node file map (Stage 1)
+
+| Python | Node |
+|--------|------|
+| `app/main.py` | `src/app.js` (the app) and `src/index.js` (starts the server) |
+| `app/config.py` | `src/config.js` |
+| `app/schemas/database.py` (pydantic) | `src/utils/validate.js` |
+| `app/schemas/response.py` | `src/utils/apiResponse.js` |
+| `HTTPException` | `src/utils/errors.js` |
+| `app/database/connection.py` | `src/database/connection.js` |
+| `app/database/schema_builder.py` | `src/database/schemaBuilder.js` |
+| `app/services/database_service.py` | `src/services/databaseService.js` |
+| `app/routers/database.py` | `src/routes/database.js` |
