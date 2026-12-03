@@ -6,7 +6,12 @@
   "scripts": {
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
-    "test": "node --test --test-concurrency=1"
+    "test": "node --test --test-concurrency=1",
+    "index:build": "node scripts/buildIndex.js",
+    "eval:retrieval": "node evaluation/evaluator.js",
+    "eval:e2e": "node evaluation/e2eEvaluator.js",
+    "eval:summary": "node evaluation/summarize.js",
+    "benchmark:list": "node benchmark/runner.js"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
