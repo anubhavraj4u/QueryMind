@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://YOUR-SITE.onrender.com"><strong>Live demo</strong></a>
+  <a href="https://querymind-web-psv8.onrender.com"><strong>Live demo</strong></a>
   &nbsp;•&nbsp;
-  <a href="https://YOUR-API.onrender.com/health"><strong>API health</strong></a>
+  <a href="https://querymind-api-wyah.onrender.com/health"><strong>API health</strong></a>
   &nbsp;•&nbsp;
   <a href="docs/DEPLOYMENT.md"><strong>Deploy your own</strong></a>
 </p>
