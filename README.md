@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://YOUR-SITE.onrender.com"><strong>Live demo</strong></a>
+  <a href="https://querymind-web-psv8.onrender.com"><strong>Live demo</strong></a>
   &nbsp;•&nbsp;
-  <a href="https://YOUR-API.onrender.com/health"><strong>API health</strong></a>
+  <a href="https://querymind-api-wyah.onrender.com/health"><strong>API health</strong></a>
   &nbsp;•&nbsp;
   <a href="docs/DEPLOYMENT.md"><strong>Deploy your own</strong></a>
 </p>
@@ -39,7 +39,7 @@ and gives Gemini that small, focused context.
 2. **Ask (every question).** Retrieve the best tables with keyword and semantic scoring, expand through foreign keys, build a prompt, generate SQL, validate it, run it, and repair it once if PostgreSQL rejects it.
 
 QueryMind is built on the **ERN stack**: **E**xpress, **R**eact, **N**ode.js and **P**ostgreSQL, with Gemini for embeddings and SQL generation.
-It adds a read-only execution sandbox, public-server protections, retries with backoff, persistent indexes, automated tests, CI and a live deployment.
+It includes a read-only execution sandbox, public-server protections, retries with backoff, persistent indexes, automated tests, CI and a live deployment.
 
 <p align="center">
   <img src="docs/images/workspace.png" alt="QueryMind workspace with the Northwind schema" width="880" />
@@ -204,8 +204,7 @@ Errors are always `{ "detail": "..." }` with status 400, 404, 408, 422 or 429. E
 The repository includes a retrieval benchmark: **20 questions on the 14-table Northwind schema**
 (5 easy, 5 medium, 5 hard, 5 complex, in `server/evaluation/questions.json`).
 
-The table shows the results of running it on this implementation (3 December 2026).
-They match the baseline recorded for the original Python version in `server/evaluation/baseline-python/`.
+The tables below show the benchmark results (recorded 3 December 2026):
 
 | Metric | Result |
 |--------|-------:|
