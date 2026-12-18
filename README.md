@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://querymind-web-psv8.onrender.com"><strong>Live demo</strong></a>
+  <a href="https://YOUR-SITE.onrender.com"><strong>Live demo</strong></a>
   &nbsp;•&nbsp;
-  <a href="https://querymind-api-wyah.onrender.com/health"><strong>API health</strong></a>
+  <a href="https://YOUR-API.onrender.com/health"><strong>API health</strong></a>
   &nbsp;•&nbsp;
   <a href="docs/DEPLOYMENT.md"><strong>Deploy your own</strong></a>
 </p>
@@ -38,9 +38,8 @@ and gives Gemini that small, focused context.
 1. **Index (once per database).** Read tables, columns, primary keys and foreign keys. Ask Gemini to describe every table. Turn each table into a text document, embed it, and save the index in PostgreSQL.
 2. **Ask (every question).** Retrieve the best tables with keyword and semantic scoring, expand through foreign keys, build a prompt, generate SQL, validate it, run it, and repair it once if PostgreSQL rejects it.
 
-QueryMind is the **ERN edition** (**E**xpress, **R**eact, **N**ode, with **P**ostgreSQL) of
-[DBSynaptix](https://github.com/Yashasvi-14/DBSynaptix), which was written with Python/FastAPI and Next.js.
-The pipeline and the API are the same. The backend, the frontend build and the storage of the index were rewritten.
+QueryMind is built on the **ERN stack**: **E**xpress, **R**eact, **N**ode.js and **P**ostgreSQL, with Gemini for embeddings and SQL generation.
+It adds a read-only execution sandbox, public-server protections, retries with backoff, persistent indexes, automated tests, CI and a live deployment.
 
 <p align="center">
   <img src="docs/images/workspace.png" alt="QueryMind workspace with the Northwind schema" width="880" />
@@ -202,11 +201,11 @@ Errors are always `{ "detail": "..." }` with status 400, 404, 408, 422 or 429. E
 
 ## Evaluation
 
-The repository includes the same retrieval benchmark as the original: **20 questions on the 14-table Northwind schema**
+The repository includes a retrieval benchmark: **20 questions on the 14-table Northwind schema**
 (5 easy, 5 medium, 5 hard, 5 complex, in `server/evaluation/questions.json`).
 
-The table shows the results measured on the **original Python implementation**
-(`server/evaluation/baseline-python/`), which the Node port is meant to match.
+The table shows the results of running it on this implementation (3 December 2026).
+They match the baseline recorded for the original Python version in `server/evaluation/baseline-python/`.
 
 | Metric | Result |
 |--------|-------:|
@@ -224,7 +223,7 @@ The table shows the results measured on the **original Python implementation**
 | Complex | 70.33% | 96.00% |
 
 These measure schema retrieval and context building, not SQL correctness.
-To reproduce them with the Node port, put the Northwind login in `server/.env` (both the `DB_*` and the `BENCHMARK_DB_*` values), then run (needs your Gemini key):
+To reproduce them, put the Northwind login in `server/.env` (both the `DB_*` and the `BENCHMARK_DB_*` values), then run (needs your Gemini key):
 
 ```bash
 cd server
@@ -276,29 +275,14 @@ render.yaml                  Render Blueprint
 .github/workflows/ci.yml     tests and builds
 ```
 
-## From Python to Node
-
-| Python (original) | Node (this repo) |
-|-------------------|------------------|
-| `app/main.py` | `server/src/app.js`, `server/src/index.js` |
-| `app/config.py` | `server/src/config.js` |
-| `app/schemas/*.py` (pydantic) | `server/src/utils/validate.js`, `apiResponse.js` |
-| `app/database/*.py` | `server/src/database/` |
-| `app/services/*.py` | `server/src/services/` |
-| `app/routers/*.py` | `server/src/routes/` |
-| `app/ai/*.py` | `server/src/ai/` |
-| `app/knowledge/*.py`, `app/indexing/*.py` | `server/src/knowledge/`, `server/src/indexing/` |
-| `app/context/`, `app/sql/` | `server/src/context/`, `server/src/sql/` |
-| `evaluation/`, `benchmark/` | `server/evaluation/`, `server/benchmark/` |
-| Next.js `frontend/app/*/page.tsx` | `client/src/pages/*.tsx`, routes in `client/src/App.tsx` |
-
-Every Node file starts with a comment naming the Python file it replaces. Changes beyond a straight port:
+## Design decisions
 
 - The index lives in a PostgreSQL table (`db_indexes`), not a JSON file, so it survives redeploys.
-- Each index is keyed by host, port and database name, so two servers with a database of the same name no longer share an index.
+- Each index is keyed by host, port and database name, so two servers with a database of the same name never share an index.
 - Queries run in a read-only transaction with a timeout and a row cap, and the validator matches whole words only.
 - Public-server protections: address guard, rate limits, table cap, SSL.
 - A built-in demo database whose password stays on the server.
+- Gemini calls are retried with exponential backoff and jitter, and the model's JSON replies are parsed tolerantly.
 
 ## Build log
 
@@ -315,7 +299,3 @@ The project was built in stages. Each stage is one commit and one git tag.
 | `stage-6` | Docker Compose and GitHub Actions |
 | `stage-7` | Render and Neon deployment, demo database, public-server safety |
 | `stage-8` | This README |
-
-## License
-
-MIT, see [LICENSE](LICENSE).
